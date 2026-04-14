@@ -1,0 +1,616 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary);color:var(--color-text-primary);min-height:100vh}
+.app{max-width:900px;margin:0 auto;padding:1rem}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:10px}
+.nav-btn{padding:8px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:all .15s}
+.nav-btn:hover{background:var(--color-background-secondary)}
+.nav-btn.active{background:#E6F1FB;color:#0C447C;border-color:#85B7EB;font-weight:500}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-green{background:#EAF3DE;color:#27500A}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-coral{background:#FAECE7;color:#712B13}
+.section-title{font-size:18px;font-weight:500;margin-bottom:0.25rem}
+.section-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+.vn{color:#0C447C;font-size:13px;font-style:italic;margin-top:3px}
+.en{font-size:14px;color:var(--color-text-primary)}
+.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.tab{padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-secondary)}
+.tab.active{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC;font-weight:500}
+.vocab-card{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.vocab-card{grid-template-columns:1fr}}
+.word-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;border:0.5px solid var(--color-border-tertiary)}
+.word-title{font-size:16px;font-weight:500;color:#185FA5}
+.word-def{font-size:13px;margin-top:4px;color:var(--color-text-secondary)}
+.word-vn{font-size:13px;color:#0F6E56;margin-top:3px}
+.word-ex{font-size:13px;margin-top:6px;color:var(--color-text-primary);border-left:3px solid #85B7EB;padding-left:8px;font-style:italic}
+.highlight{background:#FAEEDA;color:#633806;border-radius:3px;padding:0 3px}
+.gram-box{margin-bottom:1rem}
+.gram-title{font-size:15px;font-weight:500;margin-bottom:6px}
+.gram-rule{background:#E1F5EE;border-radius:var(--border-radius-md);padding:10px;font-size:13px;color:#085041;margin-bottom:6px}
+.gram-ex{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;font-size:13px;margin-bottom:6px;border-left:3px solid #1D9E75}
+.gram-tip{background:#FAEEDA;border-radius:var(--border-radius-md);padding:10px;font-size:13px;color:#633806}
+.pron-chunk{display:inline-block;border-radius:4px;padding:2px 6px;margin:2px;font-size:15px;font-weight:500}
+.chunk-a{background:#E6F1FB;color:#185FA5}
+.chunk-b{background:#EAF3DE;color:#27500A}
+.chunk-c{background:#FAEEDA;color:#633806}
+.chunk-d{background:#EEEDFE;color:#3C3489}
+.stress-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:8px}
+.stressed{text-decoration:underline;text-decoration-color:#D85A30;text-decoration-thickness:2px;font-weight:500;color:#D85A30}
+.weak{color:#888780;font-size:90%}
+.speak-q{font-size:16px;font-weight:500;margin-bottom:4px}
+.speak-qvn{font-size:13px;color:#185FA5;margin-bottom:12px}
+.sample-ans{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:14px;line-height:1.8;margin-bottom:10px}
+textarea{width:100%;min-height:100px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);padding:10px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);resize:vertical;font-family:var(--font-sans)}
+textarea:focus{outline:none;border-color:#85B7EB;box-shadow:0 0 0 3px rgba(55,138,221,0.1)}
+.btn{padding:9px 18px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);cursor:pointer;font-size:14px;font-weight:500;transition:all .15s}
+.btn-primary{background:#185FA5;color:white;border-color:#185FA5}
+.btn-primary:hover{background:#0C447C}
+.btn-outline{background:transparent;color:var(--color-text-primary)}
+.btn-outline:hover{background:var(--color-background-secondary)}
+.feedback-box{background:#EAF3DE;border-radius:var(--border-radius-md);padding:12px;margin-top:10px;border:0.5px solid #C0DD97}
+.feedback-title{font-size:14px;font-weight:500;color:#27500A;margin-bottom:6px}
+.prog-bar{height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden;margin:4px 0}
+.prog-fill{height:100%;background:#1D9E75;border-radius:4px;transition:width .5s}
+.report-card{background:var(--color-background-primary);border:2px solid #85B7EB;border-radius:var(--border-radius-lg);padding:1.5rem}
+.report-title{font-size:20px;font-weight:500;color:#185FA5;margin-bottom:0.25rem}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1rem}
+@media(max-width:500px){.report-grid{grid-template-columns:1fr}}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+.metric-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.metric-val{font-size:22px;font-weight:500}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1rem 0}
+.home-hero{text-align:center;padding:2rem 1rem}
+.home-hero h1{font-size:24px;font-weight:500;margin-bottom:0.5rem}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:1.5rem}
+.home-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;cursor:pointer;transition:all .15s;text-align:left}
+.home-card:hover{border-color:#85B7EB;background:#F0F7FF}
+.home-card-icon{font-size:28px;margin-bottom:8px}
+.home-card-title{font-size:15px;font-weight:500;margin-bottom:4px}
+.home-card-sub{font-size:12px;color:var(--color-text-secondary)}
+.acc-btn{width:100%;text-align:left;padding:10px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);cursor:pointer;font-size:14px;font-weight:500;color:var(--color-text-primary);display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.acc-btn:hover{border-color:#85B7EB}
+.acc-content{display:none;padding:10px 14px;margin-bottom:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md)}
+.acc-content.open{display:block}
+.tip-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.tip-dot{width:8px;height:8px;border-radius:50%;background:#1D9E75;flex-shrink:0;margin-top:5px}
+.part3-q{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:8px;border-left:3px solid #7F77DD;cursor:pointer}
+.part3-q:hover{border-left-color:#534AB7}
+.part3-qtext{font-size:14px;font-weight:500}
+.part3-qvn{font-size:12px;color:#185FA5;margin-top:2px}
+.hidden{display:none}
+.flex-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+
+<h2 class="sr-only">IELTS Mid-B1 Practice App — Interactive learning tool for Vietnamese learners covering vocabulary, grammar, pronunciation, and speaking practice</h2>
+
+<div class="app">
+<div class="nav">
+  <span style="font-size:14px;font-weight:500;padding:8px 4px;color:var(--color-text-primary)">IELTS B1+</span>
+  <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+  <button class="nav-btn" onclick="showPage('vocab')">📚 Vocabulary</button>
+  <button class="nav-btn" onclick="showPage('grammar')">📝 Grammar</button>
+  <button class="nav-btn" onclick="showPage('pron')">🔊 Pronunciation</button>
+  <button class="nav-btn" onclick="showPage('speaking')">🎤 Speaking</button>
+  <button class="nav-btn" onclick="showPage('report')">📊 Report</button>
+</div>
+
+<!-- HOME -->
+<div id="page-home">
+  <div class="home-hero">
+    <div class="badge badge-blue" style="margin-bottom:12px">Band 5.0 → 6.0 · Mid B1</div>
+    <h1>Luyện Thi IELTS Speaking 🇻🇳</h1>
+    <p style="color:var(--color-text-secondary);font-size:14px;max-width:500px;margin:0 auto">Practice vocabulary, grammar, pronunciation and IELTS Speaking Part 2 & 3. Bilingual support: English + Tiếng Việt.</p>
+    <div class="home-grid">
+      <div class="home-card" onclick="showPage('vocab')">
+        <div class="home-card-icon">📚</div>
+        <div class="home-card-title">Vocabulary Builder</div>
+        <div class="home-card-sub">Học từ vựng theo chủ đề</div>
+        <div style="margin-top:8px"><span class="badge badge-teal">60 words</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('grammar')">
+        <div class="home-card-icon">📝</div>
+        <div class="home-card-title">Grammar Booster</div>
+        <div class="home-card-sub">Ôn tập ngữ pháp nói</div>
+        <div style="margin-top:8px"><span class="badge badge-purple">6 structures</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('pron')">
+        <div class="home-card-icon">🔊</div>
+        <div class="home-card-title">Pronunciation</div>
+        <div class="home-card-sub">Trọng âm, ngữ điệu, chunking</div>
+        <div style="margin-top:8px"><span class="badge badge-amber">4 skills</span></div>
+      </div>
+      <div class="home-card" onclick="showPage('speaking')">
+        <div class="home-card-icon">🎤</div>
+        <div class="home-card-title">Speaking Practice</div>
+        <div class="home-card-sub">Part 2 & Part 3 topics</div>
+        <div style="margin-top:8px"><span class="badge badge-coral">3 topics</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="border-left:3px solid #1D9E75">
+    <div style="font-size:14px;font-weight:500;margin-bottom:6px">Today's Learning Goal · Mục tiêu hôm nay</div>
+    <div style="font-size:13px;color:var(--color-text-secondary)">Complete 1 Speaking topic + review 10 vocabulary words. / Hoàn thành 1 chủ đề speaking + ôn 10 từ vựng.</div>
+    <div style="margin-top:10px">
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">Session progress</div>
+      <div class="prog-bar"><div class="prog-fill" id="home-prog" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOCABULARY -->
+<div id="page-vocab" class="hidden">
+  <div class="section-title">Vocabulary Builder · Từ Vựng</div>
+  <div class="section-sub">Click any category to explore words with EN + VN meanings · Bấm vào chủ đề để học từ vựng</div>
+  <div class="tab-row" id="vocab-tabs"></div>
+  <div id="vocab-content"></div>
+</div>
+
+<!-- GRAMMAR -->
+<div id="page-grammar" class="hidden">
+  <div class="section-title">Grammar Booster · Ngữ Pháp</div>
+  <div class="section-sub">Key grammar structures for IELTS Speaking · Cấu trúc ngữ pháp quan trọng cho IELTS Speaking</div>
+  <div id="grammar-content"></div>
+</div>
+
+<!-- PRONUNCIATION -->
+<div id="page-pron" class="hidden">
+  <div class="section-title">Pronunciation Trainer · Phát Âm</div>
+  <div class="section-sub">Stress, chunking, weak forms · Trọng âm, nhịp nói, dạng yếu</div>
+  <div class="tab-row" id="pron-tabs"></div>
+  <div id="pron-content"></div>
+</div>
+
+<!-- SPEAKING -->
+<div id="page-speaking" class="hidden">
+  <div class="section-title">Speaking Practice · Luyện Nói</div>
+  <div class="section-sub">IELTS Part 2 & Part 3 · Choose a topic / Chọn chủ đề</div>
+  <div class="tab-row" id="speak-tabs"></div>
+  <div id="speak-content"></div>
+</div>
+
+<!-- REPORT -->
+<div id="page-report" class="hidden">
+  <div class="section-title">Progress Report · Báo Cáo Học Tập</div>
+  <div class="section-sub">Screenshot and share with your teacher · Chụp màn hình gửi cho giáo viên</div>
+  <div id="report-content"></div>
+</div>
+</div>
+
+<script>
+const SESSION = {vocab:0,grammar:0,speaking:0,topics:[],words:[],structures:[]};
+
+const VOCAB = {
+  'Education & Teachers':[
+    {w:'lecturer',def:'A university teacher who gives talks to a large group',vn:'Giảng viên (đại học)',ex:'My <span class="highlight">lecturer</span> explained the theory very clearly.'},
+    {w:'tutor',def:'A teacher who gives individual or small group lessons',vn:'Gia sư / giáo viên kèm riêng',ex:'My <span class="highlight">tutor</span> helped me understand grammar rules.'},
+    {w:'mentor',def:'An experienced person who guides and advises you',vn:'Người cố vấn, hướng dẫn',ex:'She was my <span class="highlight">mentor</span> throughout secondary school.'},
+    {w:'knowledgeable',def:'Knowing a lot about a subject',vn:'Uyên bác, am hiểu',ex:'He was very <span class="highlight">knowledgeable</span> about history.'},
+    {w:'conscientious',def:'Very careful and hardworking; always doing your duty',vn:'Tận tâm, có trách nhiệm',ex:'She was a <span class="highlight">conscientious</span> teacher who prepared every lesson.'},
+    {w:'humorous',def:'Funny; making people laugh',vn:'Hài hước, vui tính',ex:'His <span class="highlight">humorous</span> teaching style made class enjoyable.'},
+    {w:'engaging',def:'Interesting and keeping your attention',vn:'Cuốn hút, hấp dẫn',ex:'Her lessons were always <span class="highlight">engaging</span> and interactive.'},
+    {w:'inspiring',def:'Making you feel excited and motivated to do something',vn:'Truyền cảm hứng',ex:'He gave an <span class="highlight">inspiring</span> speech at graduation.'},
+  ],
+  'Physical Appearance':[
+    {w:'medium height',def:'Not too tall, not too short — around average',vn:'Chiều cao trung bình',ex:'She is of <span class="highlight">medium height</span> with short black hair.'},
+    {w:'broad shoulders',def:'Wide shoulders; strong upper body appearance',vn:'Vai rộng',ex:'He has <span class="highlight">broad shoulders</span> and a confident posture.'},
+    {w:'immaculately groomed',def:'Very neatly and carefully dressed/styled',vn:'Ăn mặc chỉnh tề, gọn gàng',ex:'My teacher was always <span class="highlight">immaculately groomed</span>.'},
+    {w:'oval face',def:'A face shaped like an egg — longer than it is wide',vn:'Khuôn mặt trái xoan',ex:'She has an <span class="highlight">oval face</span> and kind eyes.'},
+    {w:'overweight',def:'Heavier than is healthy (polite way — avoid "fat")',vn:'Thừa cân (lịch sự hơn "fat" / "béo")'},
+    {w:'ordinary-looking',def:'Not especially attractive or ugly; average appearance',vn:'Ngoại hình bình thường (lịch sự hơn "ugly")'},
+    {w:'in his/her fifties',def:'Between 50 and 59 years old',vn:'Khoảng 50–59 tuổi',ex:'She was <span class="highlight">in her fifties</span> but very energetic.'},
+    {w:'neatly dressed',def:'Wearing tidy, clean, well-organised clothes',vn:'Ăn mặc gọn gàng',ex:'He was always <span class="highlight">neatly dressed</span> in a white shirt.'},
+  ],
+  'Personality':[
+    {w:'heart of gold',def:'A very kind and generous person',vn:'Trái tim vàng — người rất tốt bụng',ex:'Despite being strict, she had a <span class="highlight">heart of gold</span>.'},
+    {w:'razor-sharp mind',def:'An extremely intelligent and quick-thinking person',vn:'Trí tuệ sắc bén',ex:'He had a <span class="highlight">razor-sharp mind</span> for maths.'},
+    {w:'bubbly personality',def:'Cheerful, enthusiastic, full of energy',vn:'Tính cách vui tươi, sôi nổi',ex:'She had a <span class="highlight">bubbly personality</span> that lifted the class.'},
+    {w:'stubborn streak',def:'A tendency to refuse to change opinion or behaviour',vn:'Tính cố chấp',ex:'He had a <span class="highlight">stubborn streak</span> but was fair.'},
+    {w:'absent-minded',def:'Often forgetting things; not paying attention',vn:'Đãng trí, hay quên',ex:'The professor was a bit <span class="highlight">absent-minded</span> but brilliant.'},
+    {w:'down-to-earth',def:'Practical, realistic, and not pretentious',vn:'Thực tế, bình dị, không kiêu ngạo',ex:'She was very <span class="highlight">down-to-earth</span> and easy to talk to.'},
+    {w:'open-minded',def:'Willing to consider different ideas and opinions',vn:'Cởi mở, không định kiến',ex:'He was <span class="highlight">open-minded</span> about student ideas.'},
+    {w:'warm-hearted',def:'Kind, friendly and caring',vn:'Ấm áp, thân thiện',ex:'A <span class="highlight">warm-hearted</span> teacher makes students feel safe.'},
+  ],
+  'Influence & Help':[
+    {w:'considerable influence',def:'A very strong effect on someone',vn:'Ảnh hưởng lớn, đáng kể',ex:'She had a <span class="highlight">considerable influence</span> on my career choice.'},
+    {w:'moral support',def:'Encouragement and comfort, not financial help',vn:'Hỗ trợ tinh thần',ex:'He gave me <span class="highlight">moral support</span> when I failed my exam.'},
+    {w:'motivate',def:'To give someone a reason to work hard',vn:'Động viên, tạo động lực',ex:'A good teacher can <span class="highlight">motivate</span> even lazy students.'},
+    {w:'set a good example',def:'Behave in a way others should copy',vn:'Làm gương tốt',ex:'She always <span class="highlight">set a good example</span> for the class.'},
+    {w:'broaden one\'s horizons',def:'To expand knowledge and experiences',vn:'Mở rộng tầm nhìn',ex:'Travelling <span class="highlight">broadened my horizons</span> significantly.'},
+    {w:'make a lasting impression',def:'To be remembered for a long time',vn:'Để lại ấn tượng lâu dài',ex:'Her kindness <span class="highlight">made a lasting impression</span> on me.'},
+    {w:'play a key role',def:'To be very important in achieving something',vn:'Đóng vai trò quan trọng',ex:'Teachers <span class="highlight">play a key role</span> in students\' success.'},
+    {w:'look up to',def:'To admire and respect someone',vn:'Ngưỡng mộ, kính trọng ai đó',ex:'I always <span class="highlight">looked up to</span> my English teacher.'},
+  ]
+};
+
+const GRAMMAR = [
+  {
+    title:'Past Simple · Quá Khứ Đơn',
+    badge:'badge-blue',
+    rule:'Use for completed events in the past. / Dùng cho sự kiện đã hoàn tất trong quá khứ.',
+    formula:'Subject + V2 (ed / irregular)',
+    ex:'"She <strong>taught</strong> me English when I was in grade 10." / "Cô ấy dạy tôi tiếng Anh khi tôi học lớp 10."',
+    tip:'In Part 2, always use Past Simple when telling your story. Start: "I remember the first time I met..."'
+  },
+  {
+    title:'Used to / Would · Thói Quen Trong Quá Khứ',
+    badge:'badge-purple',
+    rule:'Use for repeated habits in the past (no longer true now). / Dùng cho thói quen lặp lại trong quá khứ (không còn nữa).',
+    formula:'used to + V / would + V (habits only)',
+    ex:'"He <strong>used to</strong> tell funny stories in class." / "Ông ấy thường kể chuyện vui trong lớp."',
+    tip:'Add variety: "He would always encourage us when we made mistakes." — sounds very natural and B2-like!'
+  },
+  {
+    title:'Present Perfect · Hiện Tại Hoàn Thành',
+    badge:'badge-teal',
+    rule:'Use for past actions with results in the present. / Dùng cho hành động quá khứ có ảnh hưởng đến hiện tại.',
+    formula:'have/has + past participle',
+    ex:'"She <strong>has inspired</strong> me to become a teacher myself." / "Cô ấy đã truyền cảm hứng để tôi trở thành giáo viên."',
+    tip:'Use in Part 2 ending: "Her influence has shaped who I am today." — great Band 6 phrase!'
+  },
+  {
+    title:'Relative Clauses · Mệnh Đề Quan Hệ',
+    badge:'badge-amber',
+    rule:'Use who (people) and which (things) to add more detail. / Dùng who (người) và which (vật) để mô tả thêm.',
+    formula:'Noun + who/which + information',
+    ex:'"She was the teacher <strong>who inspired</strong> me most." / "Cô là giáo viên người đã truyền cảm hứng nhất cho tôi."',
+    tip:'"He had a style of teaching which I had never experienced before." — add this to any Part 2!'
+  },
+  {
+    title:'Linking Devices · Từ Nối',
+    badge:'badge-coral',
+    rule:'Connect ideas to make your speech flow naturally. / Kết nối ý tưởng cho bài nói mạch lạc.',
+    formula:'because, although, however, so, therefore, as a result',
+    ex:'"<strong>Although</strong> she was strict, I respected her. / <strong>However</strong>, her lessons were always interesting."',
+    tip:'Use "Moreover" and "In addition" to add points. Use "Nevertheless" to contrast — sounds very academic!'
+  },
+  {
+    title:'Speculation · Phỏng Đoán',
+    badge:'badge-green',
+    rule:'Give opinions and predictions in Part 3. / Đưa ra ý kiến và dự đoán trong Part 3.',
+    formula:'In my view, / It is likely that / I suppose / Perhaps...',
+    ex:'"<strong>In my view</strong>, teachers have a bigger influence than parents in some ways."',
+    tip:'"I imagine that..." / "It seems to me that..." — use these to show you can speculate in Part 3!'
+  }
+];
+
+const PRON_DATA = {
+  'Sentence Stress':{
+    desc:'The most important words in a sentence are spoken louder and longer. / Những từ quan trọng nhất được nói to hơn và dài hơn.',
+    vn:'Trong một câu, chúng ta nhấn mạnh vào danh từ, động từ, tính từ quan trọng.',
+    items:[
+      {label:'She was the BEST teacher I ever HAD.',note:'Stress: BEST, HAD (content words)',vn:'Nhấn mạnh: BEST (tốt nhất), HAD (có)'},
+      {label:'He had a RAZOR-SHARP MIND for mathematics.',note:'Stress: RAZOR-SHARP, MIND',vn:'Nhấn: RAZOR-SHARP (sắc bén), MIND (trí óc)'},
+      {label:"I'll NEVER forget her KINDNESS.",note:'Stress: NEVER, KINDNESS',vn:'Nhấn: NEVER (không bao giờ), KINDNESS (lòng tốt)'},
+    ]
+  },
+  'Chunking':{
+    desc:'Break your speech into natural groups (chunks) with short pauses. / Nói theo từng cụm với những khoảng dừng ngắn.',
+    vn:'Chia câu thành các cụm tự nhiên. Giúp người nghe dễ hiểu hơn và bạn có thời gian suy nghĩ.',
+    items:[
+      {chunks:['She was my English teacher','in secondary school','and she had','a huge influence on me.'],colors:['a','b','c','d']},
+      {chunks:['What I remember most','was her ability','to make complicated topics','seem very simple.'],colors:['b','c','d','a']},
+      {chunks:['In my view,','a good teacher','should be passionate','about their subject.'],colors:['a','b','c','d']},
+    ]
+  },
+  'Word Stress':{
+    desc:'Every word with 2+ syllables has one stressed syllable — say it louder. / Mỗi từ có 2+ âm tiết đều có một âm tiết được nhấn mạnh.',
+    vn:'Sai trọng âm có thể làm người bản ngữ khó hiểu bạn. Học trọng âm cùng với từ mới!',
+    items:[
+      {word:'u-ni-VER-si-ty',note:'3rd syllable stressed',vn:'Trọng âm âm tiết 3'},
+      {word:'e-DU-ca-tion',note:'2nd syllable stressed',vn:'Trọng âm âm tiết 2'},
+      {word:'per-son-AL-i-ty',note:'3rd syllable stressed',vn:'Trọng âm âm tiết 3'},
+      {word:'AC-tu-al-ly',note:'1st syllable stressed',vn:'Trọng âm âm tiết 1'},
+      {word:'in-SPIRE',note:'2nd syllable stressed',vn:'Trọng âm âm tiết 2'},
+      {word:'HIS-to-ry',note:'1st syllable stressed',vn:'Trọng âm âm tiết 1'},
+      {word:'con-SCI-en-tious',note:'2nd syllable stressed',vn:'Trọng âm âm tiết 2'},
+      {word:'im-PRES-sion',note:'2nd syllable stressed',vn:'Trọng âm âm tiết 2'},
+    ]
+  },
+  'Weak Forms':{
+    desc:'Common words are pronounced in a reduced "weak" form in natural speech. / Từ thông thường được phát âm yếu đi trong lời nói tự nhiên.',
+    vn:'Người bản ngữ KHÔNG nói rõ từng từ. Học weak forms giúp bạn nghe tự nhiên hơn.',
+    items:[
+      {strong:'to',weak:'/tə/',ex:'"I went TO school" → /tə/ skuːl"',vn:'"to" → /tə/ (âm ngắn)'},
+      {strong:'and',weak:'/ən/',ex:'"teachers AND students" → /ən/ stju:dənts',vn:'"and" → /ən/ (âm mũi ngắn)'},
+      {strong:'of',weak:'/əv/',ex:'"heart OF gold" → /həːt əv gəʊld/',vn:'"of" → /əv/ (rất ngắn)'},
+      {strong:'for',weak:'/fə/',ex:'"a passion FOR teaching" → /fə/',vn:'"for" → /fə/ (không phải /fɔː/)'},
+      {strong:'was',weak:'/wəz/',ex:'"She WAS my teacher" → /wəz/',vn:'"was" → /wəz/ không phải /wɒz/'},
+      {strong:'can',weak:'/kən/',ex:'"She CAN inspire" → /kən in\'spaɪə/',vn:'"can" → /kən/ (trong câu bình thường)'},
+    ]
+  }
+};
+
+const TOPICS = [
+  {
+    id:'teacher',
+    title:'Describe a teacher you remember',
+    vn:'Mô tả một giáo viên mà bạn nhớ',
+    cue:'You should say:\n• who this person is\n• when you met them\n• what they looked like\n• and explain why you remember them',
+    sample:`I'd like to talk about my English teacher, Mrs Lan, who taught me in secondary school. She was a woman in her mid-forties, of medium height, with an oval face and short, neatly styled hair. What struck me most was that she was always immaculately groomed — she dressed professionally every single day.\n\nIn terms of personality, she had a heart of gold. Although she could be quite strict about deadlines, she was incredibly warm-hearted and always willing to help students after class. She had a razor-sharp mind and could explain complex grammar rules in a way that was easy to understand.\n\nWhat made her lessons so special was her humorous teaching style, which helped even shy students participate. She used to tell funny stories about her own language mistakes, which made us feel less embarrassed about making errors.\n\nShe has had a considerable influence on my life. Thanks to her encouragement, I developed a genuine passion for English. I look up to her even now, and I believe she played a key role in shaping who I am today.`,
+    vocab:['heart of gold','razor-sharp mind','immaculately groomed','oval face','considerable influence','look up to','play a key role','warm-hearted'],
+    grammarFocus:['Past Simple for story','Used to for past habits','Present Perfect for lasting impact','Relative clauses: who'],
+    part3:[
+      {q:'What qualities make a good teacher?',vn:'Những phẩm chất gì làm nên một giáo viên tốt?',hint:'Mention: patient, knowledgeable, inspiring, communicates well'},
+      {q:'Do you think teachers are respected enough in your country?',vn:'Bạn có nghĩ giáo viên được tôn trọng đủ ở đất nước bạn không?',hint:'Use: In my view, It seems to me that, However...'},
+      {q:'How has the role of teachers changed compared to the past?',vn:'Vai trò của giáo viên đã thay đổi như thế nào so với quá khứ?',hint:'Use: used to, nowadays, as a result, technology'},
+    ]
+  },
+  {
+    id:'helpful',
+    title:'Describe a helpful person in your life',
+    vn:'Mô tả một người giúp đỡ bạn',
+    cue:'You should say:\n• who this person is\n• how they helped you\n• what their character is like\n• and explain how their help affected you',
+    sample:`I'm going to describe my older sister, Hoa, who has been one of the most helpful people in my life.\n\nShe is in her late twenties, taller than average, with broad shoulders and long dark hair. She has a bubbly personality — she's always cheerful and enthusiastic, which makes it very easy to talk to her.\n\nThe most significant way she helped me was when I was preparing for my university entrance exam. She used to spend hours every evening helping me review maths and literature. What I remember most clearly was that she never lost patience, even when I made the same mistakes repeatedly.\n\nIn terms of character, she is very down-to-earth and open-minded. She never judged me for my weaknesses. Instead, she would always motivate me with positive words and set a good example by working hard herself.\n\nHer help has had a lasting impact. As a result of her support, I passed my exam and got into my first-choice university. She gave me not only practical help but also moral support during a very stressful time. I genuinely believe I wouldn't be where I am today without her.`,
+    vocab:['bubbly personality','down-to-earth','open-minded','moral support','motivate','set a good example','lasting impact','broaden one\'s horizons'],
+    grammarFocus:['Used to for repeated help','Present Perfect for current impact','Although / however / as a result','Relative clauses: who'],
+    part3:[
+      {q:'Are people in your country generally helpful to strangers?',vn:'Người ở đất nước bạn có thường giúp đỡ người lạ không?',hint:'Use: In general, However, It depends on...'},
+      {q:'Do you think it is important to help others even if you are busy?',vn:'Bạn có nghĩ quan trọng phải giúp người khác dù bận không?',hint:'Phrases: In my view, I strongly believe, Although it is difficult...'},
+      {q:'Should governments teach children about helping others at school?',vn:'Chính phủ có nên dạy trẻ về việc giúp đỡ người khác ở trường không?',hint:'Use: It is likely that, This could, As a result'},
+    ]
+  },
+  {
+    id:'character',
+    title:"Describe a person's character you admire",
+    vn:'Mô tả tính cách của một người bạn ngưỡng mộ',
+    cue:'You should say:\n• who this person is\n• what their character is like\n• how you know them\n• and explain why you admire them',
+    sample:`I'd like to talk about my uncle, Mr Minh, who is someone whose character I truly admire.\n\nHe is in his fifties, with a strong build and an ordinary-looking face — but what makes him stand out is his personality. He has an incredibly warm-hearted and conscientious nature. He is the kind of person who always keeps his promises and takes every responsibility seriously.\n\nWhat I find most admirable about him is his stubborn streak — but in a positive way. He never gives up on his goals, even when things are very difficult. He worked his way up from a small village to become the director of a company, which, in my view, shows real determination.\n\nFurthermore, he has always been a mentor to me. He used to take me for walks and share life lessons in a very down-to-earth way, without being preachy. He had a considerable influence on how I approach problems — he always said, "Think clearly, act patiently."\n\nI look up to him because he has a heart of gold combined with a razor-sharp mind — a combination that is rare. I believe his influence has shaped my values and the person I am becoming.`,
+    vocab:['conscientious','stubborn streak','down-to-earth','heart of gold','razor-sharp mind','look up to','mentor','considerable influence'],
+    grammarFocus:['Relative clauses: who/which','Present Perfect: has shaped','Speculation: In my view','Linking: Furthermore, However'],
+    part3:[
+      {q:'Is character more important than appearance?',vn:'Tính cách có quan trọng hơn ngoại hình không?',hint:'Use: In my opinion, Although, However, I would argue that'},
+      {q:'Can people change their character as they get older?',vn:'Con người có thể thay đổi tính cách khi lớn lên không?',hint:'Use: I suppose, It is likely, Research suggests, In general'},
+      {q:'Do you think social media affects people\'s characters?',vn:'Bạn có nghĩ mạng xã hội ảnh hưởng đến tính cách con người không?',hint:'Use: It seems to me, On one hand... on the other, As a result'},
+    ]
+  }
+];
+
+let currentTopic = 0, currentVocabCat = 0, currentPronTab = 0, openAcc = {};
+const vocabCats = Object.keys(VOCAB);
+const pronTabs = Object.keys(PRON_DATA);
+
+function showPage(p){
+  document.querySelectorAll('[id^=page-]').forEach(el=>el.classList.add('hidden'));
+  document.getElementById('page-'+p).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  if(p==='vocab') renderVocab(0);
+  if(p==='grammar') renderGrammar();
+  if(p==='pron') renderPron(0);
+  if(p==='speaking') renderSpeaking(0);
+  if(p==='report') renderReport();
+  updateHomeProgress();
+}
+
+function renderVocab(idx){
+  currentVocabCat = idx;
+  const tabs = document.getElementById('vocab-tabs');
+  tabs.innerHTML = vocabCats.map((c,i)=>`<button class="tab${i===idx?' active':''}" onclick="renderVocab(${i})">${c}</button>`).join('');
+  const words = VOCAB[vocabCats[idx]];
+  document.getElementById('vocab-content').innerHTML = `<div class="vocab-card">${words.map(w=>`
+    <div class="word-box">
+      <div class="word-title">${w.w}</div>
+      <div class="word-def">${w.def}</div>
+      <div class="word-vn">🇻🇳 ${w.vn}</div>
+      ${w.ex?`<div class="word-ex">${w.ex}</div>`:''}
+    </div>`).join('')}</div>`;
+  SESSION.vocab = Math.min(100, SESSION.vocab + 10);
+  if(!SESSION.words.includes(vocabCats[idx])) SESSION.words.push(vocabCats[idx]);
+}
+
+function renderGrammar(){
+  document.getElementById('grammar-content').innerHTML = GRAMMAR.map((g,i)=>`
+    <div class="gram-box">
+      <button class="acc-btn" onclick="toggleAcc('g${i}')">
+        <span><span class="badge ${g.badge}" style="margin-right:8px">${g.title.split('·')[0].trim()}</span>${g.title.split('·')[1]||''}</span>
+        <span id="acc-icon-g${i}">▼</span>
+      </button>
+      <div class="acc-content" id="acc-g${i}">
+        <div class="gram-rule">📌 ${g.rule}<br><code style="font-family:var(--font-mono);font-size:12px;color:#0F6E56">${g.formula}</code></div>
+        <div class="gram-ex">💬 ${g.ex}</div>
+        <div class="gram-tip">🎤 <strong>Speaking tip:</strong> ${g.tip}</div>
+      </div>
+    </div>`).join('');
+  SESSION.grammar = Math.min(100, SESSION.grammar + 15);
+  if(!SESSION.structures.includes('grammar')) SESSION.structures.push('all structures');
+}
+
+function toggleAcc(id){
+  const el = document.getElementById('acc-'+id);
+  const icon = document.getElementById('acc-icon-'+id);
+  const open = el.classList.contains('open');
+  el.classList.toggle('open',!open);
+  icon.textContent = open ? '▼' : '▲';
+}
+
+function renderPron(idx){
+  currentPronTab = idx;
+  const tabs = document.getElementById('pron-tabs');
+  tabs.innerHTML = pronTabs.map((t,i)=>`<button class="tab${i===idx?' active':''}" onclick="renderPron(${i})">${t}</button>`).join('');
+  const data = PRON_DATA[pronTabs[idx]];
+  let html = `<div class="card"><div style="font-size:14px;font-weight:500;margin-bottom:6px">${pronTabs[idx]}</div>
+    <div class="en">${data.desc}</div><div class="vn">🇻🇳 ${data.vn}</div></div>`;
+  
+  if(pronTabs[idx]==='Chunking'){
+    html += data.items.map((item,i)=>`
+      <div class="stress-box">
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px">Example ${i+1}</div>
+        <div>${item.chunks.map((c,j)=>`<span class="pron-chunk chunk-${item.colors[j]}">${c}</span>`).join(' ')}</div>
+      </div>`).join('');
+  } else if(pronTabs[idx]==='Sentence Stress'){
+    html += data.items.map(item=>`
+      <div class="stress-box">
+        <div style="font-size:15px;margin-bottom:4px">${item.label.split(' ').map(w=>/^[A-Z]+$/.test(w)?`<span class="stressed">${w}</span>`:w).join(' ')}</div>
+        <div class="tip-row"><div class="tip-dot"></div><div style="font-size:13px;color:var(--color-text-secondary)">${item.note}</div></div>
+        <div class="vn">🇻🇳 ${item.vn}</div>
+      </div>`).join('');
+  } else if(pronTabs[idx]==='Word Stress'){
+    html += `<div class="vocab-card">${data.items.map(item=>`
+      <div class="word-box">
+        <div style="font-size:18px;font-weight:500;color:#534AB7;letter-spacing:1px">${item.word}</div>
+        <div class="word-def">${item.note}</div>
+        <div class="word-vn">🇻🇳 ${item.vn}</div>
+      </div>`).join('')}</div>`;
+  } else {
+    html += data.items.map(item=>`
+      <div class="stress-box">
+        <div class="flex-row" style="margin-bottom:6px">
+          <span style="font-weight:500;font-size:15px">"${item.strong}"</span>
+          <span class="badge badge-purple">Weak: ${item.weak}</span>
+        </div>
+        <div class="word-ex">${item.ex}</div>
+        <div class="vn" style="margin-top:4px">🇻🇳 ${item.vn}</div>
+      </div>`).join('');
+  }
+  document.getElementById('pron-content').innerHTML = html;
+}
+
+function renderSpeaking(idx){
+  currentTopic = idx;
+  const t = TOPICS[idx];
+  const tabs = document.getElementById('speak-tabs');
+  tabs.innerHTML = TOPICS.map((tp,i)=>`<button class="tab${i===idx?' active':''}" onclick="renderSpeaking(${i})">${i===0?'👩‍🏫':i===1?'🤝':'💡'} Topic ${i+1}</button>`).join('');
+  
+  if(!SESSION.topics.includes(t.title)) SESSION.topics.push(t.title);
+  SESSION.speaking = Math.min(100, SESSION.speaking + 15);
+  
+  document.getElementById('speak-content').innerHTML = `
+    <div class="card">
+      <div class="flex-row" style="margin-bottom:8px"><span class="badge badge-blue">Part 2</span><span class="badge badge-purple">2 min</span></div>
+      <div class="speak-q">${t.title}</div>
+      <div class="speak-qvn">🇻🇳 ${t.vn}</div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;white-space:pre-line;color:var(--color-text-secondary);margin-bottom:12px">${t.cue}</div>
+      
+      <div style="font-size:14px;font-weight:500;margin-bottom:6px">📝 Your answer · Câu trả lời của bạn:</div>
+      <textarea id="user-ans-${idx}" placeholder="Type your answer here... (minimum 5 sentences for a Band 6 response) / Viết câu trả lời của bạn ở đây..."></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="checkAnswer(${idx})">Get Feedback ↗</button>
+        <button class="btn btn-outline" onclick="toggleSample(${idx})">Show sample answer</button>
+      </div>
+      <div id="feedback-${idx}" class="hidden"></div>
+      <div id="sample-${idx}" class="hidden" style="margin-top:12px">
+        <div style="font-size:14px;font-weight:500;margin-bottom:6px">Band 6.0 Sample Answer:</div>
+        <div class="sample-ans">${t.sample}</div>
+        <div style="font-size:14px;font-weight:500;margin-top:10px;margin-bottom:6px">Key Vocabulary Used:</div>
+        <div class="flex-row">${t.vocab.map(v=>`<span class="badge badge-amber">${v}</span>`).join('')}</div>
+        <div style="font-size:14px;font-weight:500;margin-top:10px;margin-bottom:6px">Grammar Focus:</div>
+        <div class="flex-row">${t.grammarFocus.map(g=>`<span class="badge badge-teal">${g}</span>`).join('')}</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="flex-row" style="margin-bottom:10px"><span class="badge badge-purple">Part 3</span><span style="font-size:13px;color:var(--color-text-secondary)">Discussion questions</span></div>
+      ${t.part3.map((q,qi)=>`
+        <div class="part3-q" onclick="showP3Hint(${idx},${qi})">
+          <div class="part3-qtext">${q.q}</div>
+          <div class="part3-qvn">🇻🇳 ${q.vn}</div>
+          <div id="p3hint-${idx}-${qi}" class="hidden" style="margin-top:8px;background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:8px">
+            <div style="font-size:12px;font-weight:500;color:#27500A;margin-bottom:4px">Useful phrases / Gợi ý:</div>
+            <div style="font-size:12px;color:var(--color-text-secondary)">${q.hint}</div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function showP3Hint(ti,qi){
+  const el = document.getElementById(`p3hint-${ti}-${qi}`);
+  el.classList.toggle('hidden');
+}
+
+function toggleSample(idx){
+  document.getElementById(`sample-${idx}`).classList.toggle('hidden');
+}
+
+function checkAnswer(idx){
+  const ans = document.getElementById(`user-ans-${idx}`).value.trim();
+  const fb = document.getElementById(`feedback-${idx}`);
+  if(!ans || ans.length < 20){
+    fb.className = '';
+    fb.innerHTML = '<div style="background:#FCEBEB;border-radius:var(--border-radius-md);padding:12px;color:#791F1F;font-size:13px">Please write at least a few sentences first! / Vui lòng viết ít nhất vài câu trước!</div>';
+    return;
+  }
+  const t = TOPICS[idx];
+  const usedVocab = t.vocab.filter(v=>ans.toLowerCase().includes(v.toLowerCase().replace("'s",'')));
+  const sentences = ans.split(/[.!?]+/).filter(s=>s.trim().length>5).length;
+  const hasPastSimple = /\b(was|were|had|went|said|told|helped|taught|inspired)\b/i.test(ans);
+  const hasLinker = /\b(although|however|therefore|moreover|furthermore|as a result|in addition)\b/i.test(ans);
+  const hasSpeculation = /\b(in my view|i believe|i think|i suppose|it seems|i imagine)\b/i.test(ans);
+  
+  let score = 0;
+  if(sentences >= 5) score += 25;
+  else if(sentences >= 3) score += 15;
+  score += Math.min(usedVocab.length * 8, 30);
+  if(hasPastSimple) score += 15;
+  if(hasLinker) score += 15;
+  if(hasSpeculation) score += 15;
+  score = Math.min(score, 100);
+  
+  const band = score >= 85 ? '6.0–6.5' : score >= 65 ? '5.5–6.0' : score >= 45 ? '5.0–5.5' : '4.5–5.0';
+  
+  fb.className = 'feedback-box';
+  fb.innerHTML = `
+    <div class="feedback-title">Feedback · Nhận xét</div>
+    <div style="font-size:13px;margin-bottom:8px">Estimated band: <strong>${band}</strong></div>
+    <div class="prog-bar" style="margin-bottom:10px"><div class="prog-fill" style="width:${score}%"></div></div>
+    <div style="font-size:13px">
+      <div class="tip-row"><div class="tip-dot" style="background:${sentences>=5?'#1D9E75':'#E24B4A'}"></div><div>Sentences: ${sentences} ${sentences>=5?'✓ Good length / Đủ dài':'Try to write more / Cố viết thêm'}</div></div>
+      <div class="tip-row"><div class="tip-dot" style="background:${usedVocab.length>0?'#1D9E75':'#BA7517'}"></div><div>Vocab used: ${usedVocab.length>0?usedVocab.join(', '):'Try using target vocab / Hãy dùng từ vựng chủ đề'}</div></div>
+      <div class="tip-row"><div class="tip-dot" style="background:${hasPastSimple?'#1D9E75':'#BA7517'}"></div><div>Past Simple: ${hasPastSimple?'✓ Used':'Add past tense verbs / Thêm động từ quá khứ'}</div></div>
+      <div class="tip-row"><div class="tip-dot" style="background:${hasLinker?'#1D9E75':'#BA7517'}"></div><div>Linking words: ${hasLinker?'✓ Used':'Add: although, however, therefore / Thêm từ nối'}</div></div>
+      <div class="tip-row"><div class="tip-dot" style="background:${hasSpeculation?'#1D9E75':'#BA7517'}"></div><div>Opinion phrases: ${hasSpeculation?'✓ Used':'Add: In my view, I believe... / Thêm cụm ý kiến'}</div></div>
+    </div>`;
+  SESSION.speaking = Math.min(100, SESSION.speaking + 20);
+}
+
+function renderReport(){
+  const now = new Date();
+  const date = now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('report-content').innerHTML = `
+    <div class="report-card">
+      <div class="report-title">IELTS Speaking Progress Report</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:4px">Learner Report · Báo Cáo Học Viên</div>
+      <div style="font-size:12px;color:var(--color-text-secondary)">Date: ${date} | Level: Mid B1 | Target: Band 6.0</div>
+      <hr class="divider">
+      <div class="report-grid">
+        <div class="metric"><div class="metric-label">Topics Practiced</div><div class="metric-val" style="color:#185FA5">${SESSION.topics.length}</div></div>
+        <div class="metric"><div class="metric-label">Vocab Categories</div><div class="metric-val" style="color:#0F6E56">${SESSION.words.length}</div></div>
+        <div class="metric"><div class="metric-label">Grammar Reviewed</div><div class="metric-val" style="color:#534AB7">${SESSION.structures.length > 0 ? '6 structures' : '0'}</div></div>
+        <div class="metric"><div class="metric-label">Session Score</div><div class="metric-val" style="color:#D85A30">${Math.round((SESSION.vocab+SESSION.grammar+SESSION.speaking)/3)}%</div></div>
+      </div>
+      <hr class="divider">
+      <div style="font-size:14px;font-weight:500;margin-bottom:8px">Topics Completed · Chủ Đề Đã Luyện</div>
+      ${SESSION.topics.length > 0 ? SESSION.topics.map(t=>`<div class="tip-row"><div class="tip-dot"></div><div style="font-size:13px">${t}</div></div>`).join('') : '<div style="font-size:13px;color:var(--color-text-secondary)">No topics completed yet. Go to Speaking Practice! / Chưa hoàn thành chủ đề nào.</div>'}
+      <hr class="divider">
+      <div style="font-size:14px;font-weight:500;margin-bottom:8px">Skills Progress · Tiến Độ Kỹ Năng</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:4px">Vocabulary</div>
+      <div class="prog-bar" style="margin-bottom:10px"><div class="prog-fill" style="width:${SESSION.vocab}%"></div></div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:4px">Grammar</div>
+      <div class="prog-bar" style="margin-bottom:10px"><div class="prog-fill" style="width:${SESSION.grammar}%"></div></div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:4px">Speaking Practice</div>
+      <div class="prog-bar" style="margin-bottom:10px"><div class="prog-fill" style="width:${SESSION.speaking}%"></div></div>
+      <hr class="divider">
+      <div style="font-size:14px;font-weight:500;margin-bottom:6px">Teacher Note · Ghi Chú Cho Giáo Viên</div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:13px;color:var(--color-text-secondary)">
+        This learner has practiced IELTS Speaking Part 2 & 3 (${SESSION.topics.length > 0 ? SESSION.topics.join(', ') : 'N/A'}). They have reviewed vocabulary in ${SESSION.words.length} categories and ${SESSION.structures.length > 0 ? 'all 6 key grammar structures' : '0 grammar structures'} for IELTS Speaking. Estimated current speaking band: ${SESSION.topics.length > 0 && SESSION.vocab > 30 ? '5.5–6.0' : '5.0–5.5'}. Recommended focus: ${SESSION.speaking < 50 ? 'more speaking practice' : SESSION.vocab < 50 ? 'vocabulary expansion' : 'pronunciation and fluency'}. / Học viên đã luyện tập speaking và đang tiến bộ tốt.
+      </div>
+      <div style="margin-top:1rem;font-size:12px;color:var(--color-text-secondary);text-align:center">📸 Screenshot this card to share with your teacher · Chụp màn hình chia sẻ với giáo viên</div>
+    </div>`;
+}
+
+function updateHomeProgress(){
+  const total = Math.round((SESSION.vocab+SESSION.grammar+SESSION.speaking)/3);
+  const bar = document.getElementById('home-prog');
+  if(bar) bar.style.width = total+'%';
+}
+
+renderVocab(0);
+renderGrammar();
+renderPron(0);
+renderSpeaking(0);
+</script>
